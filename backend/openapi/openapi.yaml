@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: To-Do REST API
+  version: 1.0.0
+  description: Endpoint descriptions for the To-Do REST API.
+
+servers:
+  - url: http://localhost:5000/api
+
+paths:
+  /:
+    get:
+      summary: API overview
+      description: Shows a browser-friendly overview of the API endpoints. Use /api?format=json to receive the overview as JSON.
+      responses:
+        '200':
+          description: API overview returned successfully.
+
+  /todos:
+    get:
+      summary: List To-Dos
+      description: Returns all To-Do entries. Supports search, completed, importance, sortBy and order query parameters.
+      responses:
+        '200':
+          description: A list of To-Do entries was returned successfully.
+
+    post:
+      summary: Create To-Do
+      description: Creates a new To-Do entry from a JSON request body.
+      responses:
+        '201':
+          description: The To-Do entry was created successfully.
+        '400':
+          description: The request body was invalid.
+
+  /todos/{id}:
+    get:
+      summary: Get To-Do by ID
+      description: Returns one To-Do entry by its numeric ID.
+      responses:
+        '200':
+          description: The To-Do entry was returned successfully.
+        '404':
+          description: No To-Do entry exists for this ID.
+
+    put:
+      summary: Update To-Do
+      description: Updates an existing To-Do entry by its numeric ID.
+      responses:
+        '200':
+          description: The To-Do entry was updated successfully.
+        '400':
+          description: The request body was invalid.
+        '404':
+          description: No To-Do entry exists for this ID.
+
+    delete:
+      summary: Delete To-Do
+      description: Deletes an existing To-Do entry by its numeric ID.
+      responses:
+        '200':
+          description: The To-Do entry was deleted successfully.
+        '404':
+          description: No To-Do entry exists for this ID.
